@@ -1,0 +1,12 @@
+---
+import { asset, type Photo } from '../data';
+import Picture from './Photo.astro';
+interface Props { photo: Photo; group: string; sizes: string; priority?: boolean }
+const { photo, group, sizes, priority } = Astro.props;
+const details = [photo.caption, photo.date, photo.location, photo.width + ' × ' + photo.height + ' px', photo.placeholder ? 'Temporary placeholder' : ''];
+---
+<a href={asset(photo.variants.at(-1)!.name)} class="photograph-link" data-frame={group}
+  data-title={photo.title} data-details={details.filter(Boolean).join(' · ')}
+  aria-label={'Open photograph: ' + photo.alt}>
+  <Picture photo={photo} sizes={sizes} priority={priority} />
+</a>

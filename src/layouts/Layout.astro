@@ -1,0 +1,43 @@
+---
+import '../styles.css';
+import Viewer from '../components/Viewer.astro';
+import { artist, archiveTitle, site, url, asset, featured, albums, archive, type Photo } from '../data';
+
+const { title, description, photo, current, fullWidth } = Astro.props as { title?: string; description?: string; photo?: Photo | null; current?: string; fullWidth?: boolean };
+const name = artist + ' — ' + archiveTitle;
+const pageTitle = title ? title + ' — ' + name : name;
+const summary = description || site.description || 'The photography archive of ' + artist + '.';
+const image = photo || featured[0] || albums.find(a => a.cover)?.cover || archive[0];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = image && new URL(asset((image.variants.find(v => v.width >= 1080) || image.variants.at(-1)!).name), Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="description" content={summary} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={summary} />
+  <meta property="og:url" content={canonical} />
+  {shareImage && <><meta property="og:image" content={shareImage} /><meta property="og:image:alt" content={image!.alt} /></>}
+  <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
+  <title>{pageTitle}</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="wordmark" href={url()} aria-label={artist + ' home'}>{artist}</a>
+      <nav aria-label="Main navigation">
+        {[['Index', 'albums/'], ['About', 'about/']].map(([label, path]) => <a href={url(path)} aria-current={current === path ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class:list={[{ wrap: !fullWidth }]}><slot /></main>
+  <Viewer />
+</body>
+</html>

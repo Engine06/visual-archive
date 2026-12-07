@@ -1,0 +1,18 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { albums, archive, albumUrl, url, frame } from '../../data';
+---
+<Layout title="Index" current="albums/">
+  <header class="page-heading"><h1>Index</h1></header>
+  {albums.length || archive.length ? <ol class="index-list">
+    {albums.map(album => (
+      <li>
+        <a href={albumUrl(album)}>
+          <span>{album.title}</span>
+          <span class="low-key">{[album.date, album.location, frame(album.count)].filter(Boolean).join(' · ')}</span>
+        </a>
+      </li>
+    ))}
+    {archive.length > 0 && <li><a href={url('archive/')}><span>Archive</span><span class="low-key">{frame(archive.length)}</span></a></li>}
+  </ol> : <p class="empty">No albums have been added yet.</p>}
+</Layout>

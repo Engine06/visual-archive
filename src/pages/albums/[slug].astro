@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Exhibition from '../../components/Exhibition.astro';
+import ExhibitionMotion from '../../components/ExhibitionMotion.astro';
+import { albums, albumUrl, type Album } from '../../data';
+
+export function getStaticPaths() {
+  return albums.map((album, index) => ({ params: { slug: album.slug }, props: { album, index } }));
+}
+
+const { album, index } = Astro.props as { album: Album; index: number };
+const dedicatedCover = album.cover && album.photographs.every(photo => photo.file !== album.cover!.file) ? album.cover : null;
+const photographs = dedicatedCover ? [dedicatedCover, ...album.photographs] : album.photographs;
+const next = albums[index + 1];
+---
+<Layout title={album.title} description={album.description} photo={album.cover} current="albums/" fullWidth>
+  {photographs.length > 0
+    ? <Exhibition id={'album-' + album.slug} title={album.title} photos={photographs} cover={album.cover} pageTitle priority />
+    : <header class="wrap page-heading"><h1>{album.title}</h1><p class="description">No photographs have been added yet.</p></header>}
+  {(album.description || album.date || album.location || next) && <div class="wrap album-notes">
+    {(album.location || album.date) && <p class="low-key">{[album.location, album.date].filter(Boolean).join(' · ')}</p>}
+    {album.description && <p class="description">{album.description}</p>}
+    {next && <a class="text-link" href={albumUrl(next)}>{next.title} <span aria-hidden="true">→</span></a>}
+  </div>}
+  <ExhibitionMotion />
+</Layout>

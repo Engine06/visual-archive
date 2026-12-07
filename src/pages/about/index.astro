@@ -1,0 +1,16 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { artist, site } from '../../data';
+const socials = Array.isArray(site.socials) ? site.socials.filter(s => s?.label && /^https?:\/\//i.test(s.url)) : [];
+const email = typeof site.contactEmail === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.contactEmail) ? site.contactEmail : null;
+---
+<Layout title="About" current="about/">
+  <section class="about">
+    <header class="page-heading"><p class="eyebrow">About the archive</p><h1>{artist}</h1></header>
+    <p class="description">{site.biography || 'A personal photography archive by ' + artist + '.'}</p>
+    {(email || socials.length > 0) && <section class="about-links" aria-label="Contact and social links">
+      {email && <a class="text-link" href={'mailto:' + email}>Email <span aria-hidden="true">↗</span></a>}
+      {socials.map(s => <a class="text-link" href={s.url}>{s.label} <span aria-hidden="true">↗</span></a>)}
+    </section>}
+  </section>
+</Layout>

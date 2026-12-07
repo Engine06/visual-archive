@@ -1,0 +1,26 @@
+{
+  "name": "a-yang-visual-archive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "check:photos": "node scripts/check-pages-photos.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "manage": "node manager/server.mjs",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@playwright/test": "1.65.2",
+    "astro": "7.4.14",
+    "sharp": "0.35.6",
+    "typescript": "7.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
+  }
+}

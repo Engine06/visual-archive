@@ -1,0 +1,59 @@
+{
+  "title": "Passing Strangers",
+  "cover": "03-concourse.jpg",
+  "order": 2,
+  "description": "A night street, two views of a concourse, and the lights in the trees outside.",
+  "sequence": [
+    "01-night-street.jpg",
+    "02-overlook.jpg",
+    "03-concourse.jpg",
+    "04-plaza.jpg"
+  ],
+  "photographs": {
+    "01-night-street.jpg": {
+      "title": "Street at night",
+      "alt": "A narrow view up a nighttime city street, with headlights and storefronts",
+      "matte": [
+        0.05,
+        0.068,
+        0.05,
+        0.068
+      ],
+      "category": "Street"
+    },
+    "02-overlook.jpg": {
+      "title": "From above",
+      "alt": "Silhouettes on the stairs overlooking a bright ribbed concourse",
+      "matte": [
+        0.092,
+        0.049,
+        0.089,
+        0.049
+      ],
+      "category": "Architecture"
+    },
+    "03-concourse.jpg": {
+      "title": "Concourse",
+      "alt": "People cross beneath the ribs of a large concourse",
+      "mark": "cross",
+      "matte": [
+        0.104,
+        0.051,
+        0.104,
+        0.051
+      ],
+      "category": "Architecture"
+    },
+    "04-plaza.jpg": {
+      "title": "Trees at night",
+      "alt": "People gather beneath trees wrapped in warm lights at night",
+      "matte": [
+        0.07,
+        0.049,
+        0.073,
+        0.049
+      ],
+      "category": "Street"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+---
+import { asset, type Photo } from '../data';
+interface Props { photo: Photo; sizes: string; priority?: boolean; class?: string }
+const { photo, sizes, priority = false, class: css } = Astro.props;
+const fallback = photo.variants.find(v => v.width >= 720) ?? photo.variants.at(-1)!;
+---
+<img class={css} src={asset(fallback.name)}
+  srcset={photo.variants.map(v => asset(v.name) + ' ' + v.width + 'w').join(', ')}
+  sizes={sizes} width={photo.width} height={photo.height} alt={photo.alt}
+  loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined}
+  decoding="async" />

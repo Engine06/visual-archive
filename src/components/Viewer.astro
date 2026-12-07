@@ -1,0 +1,21 @@
+<dialog id="viewer" aria-label="Photograph viewer">
+  <div class="viewer-shell">
+    <div class="viewer-bar">
+      <p id="viewer-position" class="eyebrow" aria-live="polite"></p>
+      <div class="viewer-tools">
+        <button id="viewer-info" aria-pressed="false" aria-controls="viewer-details">Info</button>
+        <button id="viewer-zoom" aria-pressed="false">Zoom in</button>
+        <button id="viewer-close" autofocus aria-label="Close viewer">Close <span aria-hidden="true">×</span></button>
+      </div>
+    </div>
+    <div class="viewer-stage">
+      <button id="viewer-prev" aria-label="Previous photograph">←</button>
+      <div id="viewer-pan"><img id="viewer-image" alt="" draggable="false"/></div>
+      <button id="viewer-next" aria-label="Next photograph">→</button>
+    </div>
+    <p id="viewer-details" hidden></p>
+  </div>
+</dialog>
+<script>
+  import '../viewer';
+</script>

@@ -1,0 +1,59 @@
+{
+  "title": "In Transit",
+  "cover": "01-platform.jpg",
+  "order": 1,
+  "description": "From the far platform to the inside of a carriage, then back to an empty track.",
+  "sequence": [
+    "01-platform.jpg",
+    "02-passing-train.jpg",
+    "03-between-stops.jpg",
+    "04-vanishing-point.jpg"
+  ],
+  "photographs": {
+    "01-platform.jpg": {
+      "title": "Across the tracks",
+      "alt": "A train platform and rows of lit windows seen across the tracks",
+      "matte": [
+        0.102,
+        0.049,
+        0.102,
+        0.049
+      ],
+      "category": "Transit"
+    },
+    "02-passing-train.jpg": {
+      "title": "Passing train",
+      "alt": "A stainless-steel train under amber platform lights, seen past a blurred column",
+      "mark": "circle",
+      "matte": [
+        0.089,
+        0.049,
+        0.089,
+        0.049
+      ],
+      "category": "Transit"
+    },
+    "03-between-stops.jpg": {
+      "title": "Between stops",
+      "alt": "Passengers beside the doors of a subway car in warm, soft focus",
+      "matte": [
+        0.073,
+        0.049,
+        0.07,
+        0.049
+      ],
+      "category": "People"
+    },
+    "04-vanishing-point.jpg": {
+      "title": "Vanishing point",
+      "alt": "Black-and-white photograph of an empty platform and curving rails",
+      "matte": [
+        0.03,
+        0.148,
+        0.03,
+        0.148
+      ],
+      "category": "Transit"
+    }
+  }
+}

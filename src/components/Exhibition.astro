@@ -1,0 +1,37 @@
+---
+import PhotoLink from './PhotoLink.astro';
+import { frame, type Photo } from '../data';
+
+interface Props {
+  id: string;
+  title: string;
+  photos: Photo[];
+  cover?: Photo | null;
+  priority?: boolean;
+  pageTitle?: boolean;
+}
+const { id, title, photos, cover, priority, pageTitle } = Astro.props;
+const Heading = pageTitle ? 'h1' : 'h2';
+---
+<section class="exhibition" id={id} data-exhibition aria-labelledby={'title-' + id}>
+  <div class="exhibition-stage">
+    <div class="exhibition-window">
+      <ol class="exhibition-frames" aria-label={title + ' photographs'}>
+        {photos.map((photo, index) => (
+          <li class="exhibition-frame" data-cover={photo.file === cover?.file ? '' : undefined}
+            style={{ '--photo-ratio': photo.width / photo.height }}>
+            <PhotoLink {photo} group={id} priority={priority && index === 0}
+              sizes={`(max-width: 680px) 100vw, min(86vw, ${Math.round(photo.width / photo.height * 73)}vh)`} />
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="exhibition-label">
+      <Heading id={'title-' + id}>{title}</Heading>
+      <span class="exhibition-counter">
+        <span class="visually-hidden">Photograph </span><span data-exhibition-count>{frame(1)}</span>
+        <span aria-hidden="true"> / </span><span class="visually-hidden"> of </span><span>{frame(photos.length)}</span>
+      </span>
+    </div>
+  </div>
+</section>

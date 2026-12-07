@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="archive-token" content="__MANAGER_TOKEN__">
+<title>Visual Archive Manager</title>
+<link rel="stylesheet" href="/manager.css">
+<script type="module" src="/manager.mjs"></script>
+</head>
+<body>
+<header class="masthead">
+<div><p class="eyebrow">Local workspace</p><h1>Archive manager</h1></div>
+<div class="actions"><button type="button" id="preview">Build preview</button><button type="button" id="review">Review publication</button></div>
+</header>
+<main>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="busy" role="status" hidden>Working…</div>
+<div class="workspace">
+<aside aria-label="Collections">
+<h2>Collections</h2>
+<div id="collections"></div>
+<form id="new-album">
+<label>New album folder <input name="folder" required placeholder="in-transit" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+<button>Create album</button>
+</form>
+<label class="file-picker">Import album folder <input type="file" id="folder-files" webkitdirectory multiple></label>
+<p class="hint">You can also drop a folder onto the import area.</p>
+</aside>
+<section>
+<h2 id="collection-title"></h2>
+<div id="drop" class="drop"><p>Drop photographs or an album folder</p><label class="file-picker">Choose photographs <input type="file" id="photo-files" multiple accept=".jpg,.jpeg,.png,.webp,.avif"></label></div>
+<form id="album-meta" hidden>
+<label>Title <input name="title" maxlength="120"></label>
+<label>Date <input name="date" maxlength="80"></label>
+<label>Location <input name="location" maxlength="120"></label>
+<label>Description <textarea name="description" maxlength="4000"></textarea></label>
+<button>Save album details</button>
+</form>
+<form id="rename-album" hidden>
+<label>Album folder <input name="folder" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+<button>Rename folder</button>
+<p class="hint">Renaming the folder changes the album URL.</p>
+</form>
+<div id="photo-list"></div>
+</section>
+</div>
+</main>
+<dialog id="publish-dialog" aria-labelledby="review-title">
+<form method="dialog" id="publish-form">
+<h2 id="review-title">Review publication</h2>
+<div id="publish-files"></div>
+<p class="warning">Every committed photograph and its original metadata can be read from a public GitHub repository. Never commit private photographs or sensitive originals. A successful push can trigger GitHub Pages deployment.</p>
+<label class="check"><input type="checkbox" id="publish-confirm"> I reviewed these files and approve sending them to this GitHub repository.</label>
+<div class="actions"><button value="cancel" id="cancel">Cancel</button><button type="button" id="publish" disabled>Commit and push</button></div>
+</form>
+</dialog>
+</body>
+</html>

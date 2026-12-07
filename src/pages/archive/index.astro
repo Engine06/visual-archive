@@ -1,0 +1,12 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Exhibition from '../../components/Exhibition.astro';
+import ExhibitionMotion from '../../components/ExhibitionMotion.astro';
+import { archive } from '../../data';
+---
+<Layout title="Archive" current="albums/" fullWidth>
+  {archive.length
+    ? <Exhibition id="archive" title="Archive" photos={archive} pageTitle priority />
+    : <header class="wrap page-heading"><h1>Archive</h1><p class="description">No photographs have been added yet.</p></header>}
+  <ExhibitionMotion />
+</Layout>

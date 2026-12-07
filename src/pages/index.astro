@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Exhibition from '../components/Exhibition.astro';
+import ExhibitionMotion from '../components/ExhibitionMotion.astro';
+import { archiveTitle } from '../data';
+import { photoTypes } from '../photo-types';
+
+const groups = photoTypes();
+const hero = groups[0]?.photos[0];
+---
+<Layout photo={hero} fullWidth>
+  <h1 class="visually-hidden">{archiveTitle}</h1>
+  <div class:list={[{ 'type-exhibition': groups.length > 1 }]}>
+    {groups.length > 1 && <nav class="photo-type-index" aria-label="Photography types">
+      <ul>
+        {groups.map(group => <li><a href={'#' + group.id}>{group.title}</a></li>)}
+      </ul>
+    </nav>}
+    {groups.map((group, index) => (
+      <Exhibition id={group.id} title={group.title} photos={group.photos} priority={index === 0} />
+    ))}
+    {groups.length === 0 && <p class="wrap empty">No photographs have been added yet.</p>}
+  </div>
+  <ExhibitionMotion />
+</Layout>
