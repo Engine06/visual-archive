@@ -116,22 +116,23 @@ async function swipe(page: Page, selector: string, start: number, end: number) {
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 }
 
-test('native horizontal touch moves the rail and rejoins the vertical timeline', async ({ browser }) => {
+test('mobile swipes change photos and vertical scrolling changes collections', async ({ browser }) => {
   const context = await browser.newContext(devices['iPhone 14']);
   try {
     const page = await context.newPage();
     await page.goto(origin);
-    await expect(page.locator('html')).toHaveClass('motion-exhibition');
+    await expect(page.locator('html')).toHaveClass(/swipe-exhibition/);
     const initial = await galleryPosition(page);
     await swipe(page, '.exhibition-window', .88, .15);
     await expect.poll(async () => (await galleryPosition(page)).left).toBeGreaterThan(140);
-    await expect.poll(() => page.evaluate(() => scrollY), { timeout: 7000 }).toBeGreaterThan(80);
-    const swipePosition = await galleryPosition(page);
-    expect(swipePosition.top).toBe(initial.top);
-    const pageProgress = await page.evaluate(() => scrollY) / initial.distance;
-    expect(pageProgress).toBeCloseTo(swipePosition.left / initial.limit, 1);
+    await expect(page.locator('#type-transit [data-exhibition-count]')).toHaveText('02');
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    expect(initial.distance).toBe(0);
+    await page.locator('#type-architecture').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+    await expect(page.getByRole('link', { name: 'Architecture', exact: true })).toHaveAttribute('aria-current', 'location');
+    expect((await galleryPosition(page, 1)).left).toBe(0);
     await scrollTo(page, 0);
-    await expect.poll(async () => (await galleryPosition(page)).left).toBeLessThan(2);
+    expect((await galleryPosition(page)).left).toBeGreaterThan(140);
     await noOverflow(page);
   } finally { await context.close(); }
 });
@@ -224,14 +225,20 @@ test('capture design reviews', async ({ browser }) => {
     try {
       const page = await context.newPage();
       await page.goto(origin);
-      await expect(page.locator('html')).toHaveClass('motion-exhibition');
+      await expect(page.locator('html')).toHaveClass(/motion-exhibition/);
       const images = page.locator('.exhibition img');
       for (const index of [0, 1]) await images.nth(index).evaluate((img: HTMLImageElement) => img.decode());
       await page.screenshot({ path: 'design-review/' + label + '-home.png', scale: 'css' });
       const initial = await galleryPosition(page);
       const ratio = .175;
-      await scrollTo(page, initial.start + initial.distance * ratio);
-      await expect.poll(async () => (await galleryPosition(page)).left / initial.limit).toBeCloseTo(ratio, 2);
+      if (label === 'mobile') {
+        await swipe(page, '.exhibition-window', .88, .15);
+        await expect(page.locator('#type-transit [data-exhibition-count]')).toHaveText('02');
+        await page.locator('.exhibition-window').first().evaluate(el => el.scrollLeft = 0);
+      } else {
+        await scrollTo(page, initial.start + initial.distance * ratio);
+        await expect.poll(async () => (await galleryPosition(page)).left / initial.limit).toBeCloseTo(ratio, 2);
+      }
       await page.screenshot({ path: 'design-review/' + label + '-exhibition-motion.png', scale: 'css' });
       await scrollTo(page, 0);
       await expect.poll(async () => (await galleryPosition(page)).left).toBeLessThan(2);

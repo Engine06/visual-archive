@@ -20,11 +20,13 @@ const galleries: Exhibition[] = [...document.querySelectorAll<HTMLElement>('[dat
   rendered: 0,
 }));
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
+const touch = matchMedia('(hover: none) and (pointer: coarse)');
 const typeLinks = new Map(
   [...document.querySelectorAll<HTMLAnchorElement>('.photo-type-index a')].map(link => [decodeURIComponent(link.hash.slice(1)), link]),
 );
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 let enabled = false;
+let swipeOnly = false;
 let animation = 0;
 let lastFrame = 0;
 let tabbedAt = -Infinity;
@@ -108,6 +110,11 @@ function settleNative(delta = 0) {
 }
 
 function onRailScroll(gallery: Exhibition) {
+  if (swipeOnly) {
+    gallery.rendered = gallery.viewport.scrollLeft;
+    updateCounter(gallery);
+    return;
+  }
   if (!enabled || !gallery.limit) return;
   const x = gallery.viewport.scrollLeft;
   if (Math.abs(x - gallery.rendered) < .6) return;
@@ -124,6 +131,15 @@ function onRailScroll(gallery: Exhibition) {
 }
 
 function measure() {
+  if (swipeOnly) {
+    galleries.forEach(gallery => {
+      gallery.limit = gallery.viewport.scrollWidth - gallery.viewport.clientWidth;
+      gallery.rendered = gallery.viewport.scrollLeft;
+      updateCounter(gallery);
+    });
+    schedule();
+    return;
+  }
   if (!enabled) return;
   clearNative();
   // Give every collection its scroll space before measuring their offsets.
@@ -146,20 +162,20 @@ function goToFrame(gallery: Exhibition, index: number) {
   clearNative();
   const x = gallery.limit * index / Math.max(1, gallery.links.length - 1);
   positionRail(gallery, x);
-  window.scrollTo({ top: pagePosition(gallery, x), behavior: 'instant' });
+  if (!swipeOnly) window.scrollTo({ top: pagePosition(gallery, x), behavior: 'instant' });
 }
 
 for (const gallery of galleries) {
   gallery.viewport.addEventListener('scroll', () => onRailScroll(gallery), { passive: true });
   gallery.viewport.addEventListener('focusin', event => {
-    if (!enabled || performance.now() - tabbedAt > 350) return;
+    if (!(enabled || swipeOnly) || performance.now() - tabbedAt > 350) return;
     const index = gallery.links.indexOf(event.target as HTMLAnchorElement);
     if (index < 0) return;
     tabbedAt = -Infinity;
     goToFrame(gallery, index);
   });
   gallery.viewport.addEventListener('keydown', event => {
-    if (!enabled || event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    if (!(enabled || swipeOnly) || event.altKey || event.ctrlKey || event.metaKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     const index = gallery.links.indexOf(event.target as HTMLAnchorElement);
     if (index < 0) return;
     event.preventDefault();
@@ -180,14 +196,17 @@ window.addEventListener('resize', measure, { passive: true });
 
 function setMode() {
   clearNative();
-  enabled = !preference.matches;
-  document.documentElement.classList.toggle('motion-exhibition', enabled);
-  if (enabled) measure();
+  swipeOnly = !preference.matches && touch.matches;
+  enabled = !preference.matches && !swipeOnly;
+  document.documentElement.classList.toggle('motion-exhibition', enabled || swipeOnly);
+  document.documentElement.classList.toggle('swipe-exhibition', swipeOnly);
+  if (enabled || swipeOnly) measure();
   else for (const gallery of galleries) positionRail(gallery, 0);
   schedule();
 }
 
 preference.addEventListener('change', setMode);
+touch.addEventListener('change', setMode);
 setMode();
 if (window.location.hash && typeLinks.size) {
   const initial = galleries.find(gallery => typeLinks.get(gallery.element.id)?.hash === window.location.hash);

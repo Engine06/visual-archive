@@ -74,7 +74,7 @@ Edit the plain-text `content/site.json` file in a text editor. The keys `name`, 
 
 ### Browsing and presentation
 
-The homepage groups photographs by type, with a side index on desktop and a compact row on mobile. **Index** links to the original albums and the standalone archive. On touch devices, a horizontal swipe moves through the active collection and settles back onto the vertical scroll timeline. Tab and arrow keys work through the photographs. Reduced-motion visitors and visitors with JavaScript disabled get a vertical sequence and direct links to the photographs.
+The homepage groups photographs by type, with a side index on desktop and a compact row on mobile. **Index** links to the original albums and the standalone archive. On touch devices, swipe left or right to change photographs and scroll vertically to reach the next collection. Tab and arrow keys work through the photographs. Reduced-motion visitors and visitors with JavaScript disabled get a vertical sequence and direct links to the photographs.
 
 Set `category` on a photograph’s metadata to choose its primary type, for example `"category": "Architecture"`. An album can supply a default `category` for its photographs. Standalone photographs use `archiveNotes`, and selected photographs use `featuredNotes` in `site.json`. Use `categoryOrder` in `site.json` to arrange the type index. Empty types stay out of the index, and uncategorized work appears under **Other work**. The type index never changes the order or membership of the albums themselves.
 
