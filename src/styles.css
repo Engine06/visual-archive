@@ -7,7 +7,7 @@
   --inset: clamp(20px, 3.4vw, 58px);
   --nav-height: calc(68px + env(safe-area-inset-top, 0px));
   --exhibition-top: var(--nav-height);
-  --stage-height: calc(100svh - var(--exhibition-top));
+  --stage-height: calc(100dvh - var(--exhibition-top));
   --label-height: calc(59px + env(safe-area-inset-bottom, 0px));
   --rail-inset: clamp(18px, 6vw, 104px);
 }
@@ -91,6 +91,20 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
 .empty { color: var(--quiet); padding-block: 12vh; }
 .album-notes { padding-block: 24px clamp(50px, 10svh, 110px); }
 .album-notes .text-link { margin-top: 14px; }
+.album-notes summary { cursor: pointer; }
+.js-exhibition .album-notes {
+  position: fixed;
+  z-index: 3;
+  top: var(--nav-height);
+  right: var(--inset);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--inset));
+  max-height: calc(var(--stage-height) - var(--label-height));
+  overflow: auto;
+  padding: 0;
+  background: var(--paper);
+}
+.js-exhibition .album-notes[open] { padding: 12px; }
 .index-list { list-style: none; margin: 0 0 12vh; padding: 0; }
 .index-list li a {
   display: flex;
@@ -139,8 +153,9 @@ a:focus-visible, button:focus-visible { outline: 1px solid currentColor; outline
   white-space: nowrap;
 }
 html:not(.motion-exhibition) .exhibition-counter { display: none; }
-html:not(.motion-exhibition) .exhibition + .exhibition { padding-top: 2.5rem; }
+html:not(.js-exhibition) .exhibition + .exhibition { padding-top: 2.5rem; }
 
+.motion-exhibition { overscroll-behavior-y: none; }
 .motion-exhibition .exhibition { height: calc(var(--stage-height) + var(--exhibition-travel, 0px)); }
 .motion-exhibition .exhibition-stage {
   position: sticky;
@@ -150,25 +165,20 @@ html:not(.motion-exhibition) .exhibition + .exhibition { padding-top: 2.5rem; }
   grid-template-rows: minmax(0, 1fr) var(--label-height);
 }
 .motion-exhibition .exhibition-window {
-  overflow: auto hidden;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: none;
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
 }
-.motion-exhibition .exhibition-window::-webkit-scrollbar { display: none; }
 .motion-exhibition .exhibition-frames {
-  display: flex;
-  width: 100%;
   height: 100%;
-  gap: clamp(15px, 3.2vw, 48px);
-  padding-inline: var(--rail-inset);
 }
 .motion-exhibition .exhibition-frame {
-  flex: 0 0 100%;
-  padding: 0;
+  height: 100%;
+  padding-block: 0;
 }
 .motion-exhibition .exhibition-frame .photograph-link {
-  width: min(100%, calc(max(160px, var(--stage-height) - var(--label-height) - 46px) * var(--photo-ratio)));
+  width: min(100%, calc(max(1px, var(--stage-height) - var(--label-height) - 46px) * var(--photo-ratio)));
 }
+.motion-exhibition .exhibition-frame:not([data-current]) { display: none; }
 .motion-exhibition .exhibition-label {
   order: 0;
   padding-top: 0;
@@ -176,8 +186,6 @@ html:not(.motion-exhibition) .exhibition + .exhibition { padding-top: 2.5rem; }
 }
 .swipe-exhibition .exhibition { height: var(--stage-height); }
 .swipe-exhibition .exhibition-stage { position: static; }
-.swipe-exhibition .exhibition-window { scroll-snap-type: x mandatory; }
-.swipe-exhibition .exhibition-frame { scroll-snap-align: center; scroll-snap-stop: always; }
 
 .type-exhibition { --types-space: clamp(126px, 12.25vw, 192px); }
 .type-exhibition .exhibition { min-height: var(--stage-height); }
@@ -213,7 +221,7 @@ html:not(.motion-exhibition) .exhibition + .exhibition { padding-top: 2.5rem; }
 @media (max-width: 680px) {
   .type-exhibition {
     --exhibition-top: calc(var(--nav-height) + 36px);
-    --stage-height: calc(100svh - var(--exhibition-top));
+    --stage-height: calc(100dvh - var(--exhibition-top));
     padding-top: 36px;
   }
   .type-exhibition .exhibition-window { margin-inline-end: 0; }

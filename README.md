@@ -1,6 +1,6 @@
 # A. Yang — Visual Archive
 
-A. Yang’s portfolio is a white photography exhibition. Scrolling moves the photographs from right to left within each collection. Albums have their own pages, and each photograph opens in a fullscreen viewer. Astro and Vite build and optimize the static archive. The local manager writes to the content folders.
+A. Yang’s portfolio is a white photography exhibition. Scrolling advances through one centered photograph at a time within each collection. Albums have their own pages, and each photograph opens in a fullscreen viewer. Astro and Vite build and optimize the static archive. The local manager writes to the content folders.
 
 ## Run locally
 
@@ -74,7 +74,7 @@ Edit the plain-text `content/site.json` file in a text editor. The keys `name`, 
 
 ### Browsing and presentation
 
-The homepage groups photographs by type, with a side index on desktop and a compact row on mobile. **Index** links to the original albums and the standalone archive. On touch devices, swipe left or right to change photographs and scroll vertically to reach the next collection. Tab and arrow keys work through the photographs. Reduced-motion visitors and visitors with JavaScript disabled get a vertical sequence and direct links to the photographs.
+The homepage groups photographs by type, with a side index on desktop and a compact row on mobile. Select a type to open its photographs. Scroll on desktop or swipe left and right on touch devices to move through the collection. The last photograph stays in view at the end. Tab to the displayed photograph and use the arrow keys to browse. **Index** links to the original albums and the standalone archive. Reduced-motion visitors and visitors with JavaScript disabled get a vertical sequence and direct links to the photographs.
 
 Set `category` on a photograph’s metadata to choose its primary type, for example `"category": "Architecture"`. An album can supply a default `category` for its photographs. Standalone photographs use `archiveNotes`, and selected photographs use `featuredNotes` in `site.json`. Use `categoryOrder` in `site.json` to arrange the type index. Empty types stay out of the index, and uncategorized work appears under **Other work**. The type index never changes the order or membership of the albums themselves.
 

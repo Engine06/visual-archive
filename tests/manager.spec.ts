@@ -89,7 +89,9 @@ test('local manager imports folders and files, edits albums, previews and pushes
     const cover = preview.locator('[data-cover]');
     await expect(cover.locator('img')).toHaveAttribute('width', '705');
     await expect(cover.locator('a')).toHaveAttribute('href', /-705\.webp$/);
-    await cover.scrollIntoViewIfNeeded();
+    await preview.locator('.exhibition-frame[data-current] a').focus();
+    await preview.keyboard.press('ArrowRight');
+    await expect(cover).toBeVisible();
     expect(await cover.locator('img').evaluate(async (img: HTMLImageElement) => {
       await img.decode();
       const fullSize = img.closest('a')!.href;

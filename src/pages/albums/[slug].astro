@@ -17,10 +17,11 @@ const next = albums[index + 1];
   {photographs.length > 0
     ? <Exhibition id={'album-' + album.slug} title={album.title} photos={photographs} cover={album.cover} pageTitle priority />
     : <header class="wrap page-heading"><h1>{album.title}</h1><p class="description">No photographs have been added yet.</p></header>}
-  {(album.description || album.date || album.location || next) && <div class="wrap album-notes">
+  {(album.description || album.date || album.location || next) && <details class="wrap album-notes">
+    <summary>Album details</summary>
     {(album.location || album.date) && <p class="low-key">{[album.location, album.date].filter(Boolean).join(' · ')}</p>}
     {album.description && <p class="description">{album.description}</p>}
     {next && <a class="text-link" href={albumUrl(next)}>{next.title} <span aria-hidden="true">→</span></a>}
-  </div>}
+  </details>}
   <ExhibitionMotion />
 </Layout>

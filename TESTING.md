@@ -1,13 +1,13 @@
 # Design review and verification
 
-The static production build, TypeScript check and all 12 Playwright checks passed on Windows with Node.js 24 and Microsoft Edge. The production site was tested under `/visual-archive/` with GitHub Pages-style canonical URLs. The archive manager’s Git test used a local bare repository. The site remains unpublished.
+The static production build, TypeScript check and all 12 Playwright checks passed on Windows with Node.js 24 and Microsoft Edge. The production site was tested under `/visual-archive/` with GitHub Pages-style canonical URLs. The archive manager’s Git test used a local bare repository.
 
 | Area | Verified |
 | --- | --- |
 | Exhibition | White background, minimal navigation, full photograph with its embedded border, and individual album and archive routes |
-| Photography types | Side index, active category on scroll, direct category URLs, original album membership, and a compact top row on mobile |
-| Desktop scroll | Pinned viewport, partially visible outgoing and incoming photographs, reversal on upward scroll, live counter, and handoff to the next collection |
-| Touch | Horizontal swipes change photographs on an emulated iPhone 14. Vertical scrolling moves between collections. |
+| Photography types | Explicit category selection, direct category URLs and browser history, original album membership, and a compact top row on mobile |
+| Desktop scroll | One centered photograph per equal scroll step, preserved image proportions, reverse navigation, live counter, and a scroll boundary at the final photograph |
+| Touch | Horizontal swipes switch between centered photographs and stop at the last frame on an emulated iPhone 14 |
 | Accessibility | Keyboard focus and arrow navigation, a vertical sequence with reduced motion, and direct photo links with JavaScript disabled |
 | Fullscreen viewer | White background, complete photograph, landscape and portrait ratios, Escape and focus restoration, keyboard navigation, Info, zoom, swipe and pinch |
 | Responsive layouts | iPhone 14 portrait and landscape, Pixel 7, and iPad Mini emulation. Verified navigation, viewer interactions and horizontal overflow |
@@ -20,6 +20,6 @@ The gesture checks use browser emulation. Physical devices, Safari/WebKit, and a
 | View | Desktop | Mobile |
 | --- | --- | --- |
 | Opening photograph | [Desktop](design-review/desktop-home.png) | [Mobile](design-review/mobile-home.png) |
-| Mid-scroll | [Desktop](design-review/desktop-exhibition-motion.png) | [Mobile](design-review/mobile-exhibition-motion.png) |
+| Second photograph | [Desktop](design-review/desktop-exhibition-motion.png) | [Mobile](design-review/mobile-exhibition-motion.png) |
 | Fullscreen viewer | [Desktop](design-review/desktop-viewer.png) | [Mobile](design-review/mobile-viewer.png) |
 | Index | [Desktop](design-review/desktop-index.png) | [Mobile](design-review/mobile-index.png) |
